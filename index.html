@@ -73,6 +73,7 @@
   .touch{position:fixed;width:34px;height:34px;border-radius:50%;background:rgba(13,26,38,.30);border:2px solid rgba(255,255,255,.9);opacity:0;will-change:transform,opacity;pointer-events:none;z-index:5}
 
   @media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
+  @media (min-width:520px){ html{background:#eef0f3} body{margin-inline:auto; box-shadow:0 0 0 1px var(--line)} }
 </style>
 </head>
 <body>
@@ -193,6 +194,36 @@
     });
     return st;
   }
+
+
+  // --- real interaction (the film timeline above only drives the capture) ---
+  var live = {cat:'all', sheet:false, id:null, cart:0, order:false};
+  var addBtn = document.getElementById('addBtn'), orderBtn = document.getElementById('orderBtn');
+  function paint(){
+    items.forEach(function(el){ el.classList.toggle('hide', live.cat!=='all' && el.dataset.cat!==live.cat); });
+    chips.forEach(function(c){ c.classList.toggle('on', c.dataset.cat===live.cat); });
+    scrim.style.opacity = (live.sheet||live.order)?1:0;
+    scrim.style.pointerEvents = (live.sheet||live.order)?'auto':'none';
+    sheet.style.transform = live.sheet?'translateY(0)':'translateY(105%)';
+    orderSheet.style.transform = live.order?'translateY(0)':'translateY(105%)';
+    if (live.id){ var d=DATA[live.id];
+      if (d){ shName.textContent=d.n; shDesc.textContent=d.d;
+        if (d.img){ shPh.setAttribute('src', d.img); shPh.style.display='block'; } else { shPh.style.display='none'; }
+        shPrice.textContent = d.p || ''; shPrice.style.display = d.p ? 'block':'none';
+      }
+    }
+    cart.style.opacity = live.cart?1:0;
+    cart.style.transform = 'translateY(' + (live.cart?0:20) + 'px)';
+    cartN.textContent = live.cart;
+    cartT.textContent = live.cart===1?'صنف في السلة':(live.cart===2?'صنفان في السلة':'أصناف في السلة');
+    ordCount.textContent = live.cart + ' أصناف';
+  }
+  chips.forEach(function(c){ c.addEventListener('click', function(){ live.cat = c.dataset.cat; paint(); }); });
+  items.forEach(function(el){ el.addEventListener('click', function(){ live.id = el.dataset.id; live.sheet = true; paint(); }); });
+  if (addBtn) addBtn.addEventListener('click', function(){ live.cart += 1; live.sheet = false; paint(); });
+  if (orderBtn) orderBtn.addEventListener('click', function(){ live.order = true; paint(); });
+  if (scrim) scrim.addEventListener('click', function(){ live.sheet = false; live.order = false; paint(); });
+  paint();
 
   window.__setFrame = function(t){
     var vh = window.innerHeight;
