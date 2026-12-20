@@ -1,0 +1,13 @@
+Neutral demonstration page - image credits
+All photographs: Pexels (https://www.pexels.com/license/) - free to use, commercial use allowed, no attribution required.
+Records kept for provenance; each file names its Pexels photo id.
+
+hero.jpg      -> pexels photo 14401223 (milk, sugar buns and cookies on dark wood)
+p-sand.jpg    -> pexels photo 13689827 (sandwich on a wooden board)
+p-cookie.jpg  -> pexels photo 31412330 (chocolate cookies on a dark plate)
+p-cup.jpg     -> pexels photo 7816718  (cupcakes with cream on a ceramic plate)
+p-juice.jpg   -> pexels photo 18679302 (orange juice with fresh oranges)
+p-tea.jpg     -> pexels photo 20903189 (green tea in a white cup on a saucer)
+p-roll.jpg    -> pexels photo 8482916  (cinnamon rolls on a tray)
+
+No faces, no brand marks, no logos in any of the seven.
