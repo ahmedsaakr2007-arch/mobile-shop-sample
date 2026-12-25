@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لفائف قرفة — صفحة محل (نموذج)</title>
+<link rel="stylesheet" href="../assets/shop.css">
+</head>
+<body>
+  <div class="demo">نموذج من شغلنا — صفحة موبايل لمحل. الأسماء تجريبية، ومفيش أسعار ولا أوردرات هنا</div>
+  <div class="top">
+    <div class="mark mono">ن</div>
+    <div><h1>صفحة محل</h1><p class="tag">نموذج لعرض المنتجات</p></div>
+  </div>
+  <nav class="nav">
+    <a href="../index.html">المتجر</a>
+    <a href="../about.html">عن النموذج</a>
+    <a href="../cart.html" data-cart-count>السلة</a>
+  </nav>
+
+  <a class="back" href="../index.html">→ كل المنتجات</a>
+  <div class="pdp">
+    <img class="ph" src="../p-roll.jpg" alt="صورة لفائف قرفة على صينية. الاسم والمحتوى تجريبيين — الشكل هو اللي بيتعرض في النموذج.">
+    <div class="body">
+      <div class="cat">حلويات</div>
+      <h2>لفائف قرفة</h2>
+      <p>صورة لفائف قرفة على صينية. الاسم والمحتوى تجريبيين — الشكل هو اللي بيتعرض في النموذج.</p>
+      <div class="note">صنف تجريبي في نموذج صفحة محل. مفيش سعر هنا، ومفيش أوردر بيتم من الصفحة دي.</div>
+      <button class="add" data-add="roll">أضف للسلة</button>
+    </div>
+  </div>
+
+  <div class="foot">نموذج من شغلنا — صفحة موبايل لمحل، بمحتوى تجريبي. مش صفحة محل حقيقي.<br>
+    <a href="../index.html">المتجر</a> · <a href="../about.html">عن النموذج</a> · <a href="../cart.html">السلة</a></div>
+
+  <script src="../assets/shop.js"></script>
+  <script>
+    document.querySelector('[data-add]').addEventListener('click', function () {
+      SHOP.add('roll');
+      SHOP.toast('اتضاف للسلة — النموذج مش بيبعت أوردر');
+    });
+  </script>
+</body>
+</html>

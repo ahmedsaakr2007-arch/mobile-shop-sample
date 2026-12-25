@@ -4,78 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>صفحة محل — نموذج متجر موبايل</title>
-<style>
-  :root{--ink:#141b2b;--ink-soft:#5b6474;--line:#e7e9ee;--brand:#2f6f6b}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{background:#fff}
-  body{width:100%;max-width:390px;padding-bottom:96px;color:var(--ink);font-family:'Noto Sans Arabic','Noto Kufi Arabic',sans-serif;-webkit-font-smoothing:antialiased}
-
-  .top{display:flex;align-items:center;gap:11px;padding:14px 16px 12px;border-bottom:1px solid var(--line);background:#fff}
-  .mark{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:0 0 auto}
-  .mono{background:#0d1b2a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
-  .top h1{font-size:17.5px;font-weight:800}
-  .top .tag{font-size:11px;color:var(--ink-soft);margin-top:2px;font-weight:600}
-  .badge{margin-inline-start:auto;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--brand);display:inline-block}
-
-  .demo{background:var(--ink);color:#fff;font-size:11px;font-weight:800;padding:8px 14px;text-align:center;line-height:1.45}
-  .pnote{font-size:10.5px;font-weight:700;color:var(--ink-soft);padding:10px 16px 0;line-height:1.5}
-  .pnote2{font-size:10px;font-weight:700;color:var(--ink-soft);margin-top:3px}
-  .sheet .add.ghost{background:#eef0f3;color:var(--ink-soft);font-size:12px;font-weight:800;border:1px dashed #cfd4da}
-  .hero{height:168px;overflow:hidden;background:#0d1a26}
-  .hero img{width:112%;height:100%;object-fit:cover;display:block;margin-inline-start:-6%}
-
-  .lead{padding:16px 16px 4px}
-  .lead h2{font-size:20.5px;font-weight:800;line-height:1.35}
-  .lead h2 span{display:inline-block;will-change:transform,opacity}
-  .lead p{font-size:12.5px;color:var(--ink-soft);margin-top:6px;font-weight:600}
-  .rule{width:40px;height:3px;background:var(--brand);border-radius:2px;margin:12px 16px 0}
-
-  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 4px}
-  .chip{font-size:12px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:#fff;white-space:nowrap}
-  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 4px}
-  .item{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
-  .item .ph{width:100%;height:96px;object-fit:cover;display:block;background:#f3f4f6}
-  .item .nm{font-size:12.5px;font-weight:800;padding:8px 10px 0;line-height:1.3}
-  .item .pr{font-size:11.5px;font-weight:700;color:var(--brand);padding:2px 10px 9px;white-space:nowrap}
-  .item.hide{display:none}
-
-  h3.sec{font-size:14px;font-weight:800;padding:16px 16px 8px}
-  .branch{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);margin:0 16px}
-  .pin{width:8px;height:8px;border-radius:50%;background:var(--brand);margin-top:6px;flex:0 0 auto}
-  .branch b{font-size:12.5px;display:block}
-  .branch span{font-size:11px;color:var(--ink-soft);line-height:1.45;display:block;margin-top:2px}
-
-  .cta{padding:14px 16px 96px}
-  .btn{display:block;text-align:center;background:var(--brand);color:#1a1206;font-size:15px;font-weight:800;padding:14px;border-radius:13px;text-decoration:none}
-  .foot{padding:0 16px 26px;border-top:1px solid var(--line);font-size:10px;color:#98a1ab;text-align:center;line-height:1.6;margin:0 16px}
-
-  /* cart bar */
-  .cart{position:fixed;inset-inline:12px;bottom:12px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(20px);will-change:transform,opacity}
-  .cart .n{background:var(--brand);color:#1a1206;font-weight:800;font-size:12px;border-radius:999px;min-width:24px;height:24px;display:flex;align-items:center;justify-content:center}
-  .cart .t{font-size:12.5px;font-weight:700}
-  .cart .go{margin-inline-start:auto;background:#fff;color:var(--ink);font-size:12.5px;font-weight:800;padding:8px 16px;border-radius:10px}
-
-  /* sheet */
-  .scrim{position:fixed;inset:0;max-width:390px;margin-inline:auto;background:rgba(8,14,20,.42);opacity:0;pointer-events:none;will-change:opacity;z-index:10}
-  .sheet{position:fixed;inset-inline:0;bottom:0;max-width:390px;margin-inline:auto;background:#fff;border-radius:20px 20px 0 0;padding:14px 16px 22px;transform:translateY(105%);will-change:transform;box-shadow:0 -8px 30px rgba(0,0,0,.18);z-index:20}
-  .sheet .grab{width:38px;height:4px;border-radius:2px;background:#e3e6ea;margin:0 auto 12px}
-  .sheet .ph{width:100%;height:150px;object-fit:cover;border-radius:14px;background:#f3f4f6;display:block}
-  .sheet h4{font-size:18px;font-weight:800;margin-top:12px}
-  .sheet p{font-size:12px;color:var(--ink-soft);margin-top:5px;line-height:1.5;font-weight:600}
-  .sheet .price{font-size:15px;color:var(--ink);margin-top:8px;font-weight:800}
-  .sheet .add{display:block;text-align:center;background:var(--ink);color:#fff;font-size:14px;font-weight:800;padding:13px;border-radius:12px;margin-top:12px}
-  .sheet .rows{display:flex;flex-direction:column;gap:9px;margin-top:10px}
-  .sheet .row{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:8px}
-
-  /* touch dot */
-  .touch{position:fixed;width:34px;height:34px;border-radius:50%;background:rgba(13,26,38,.30);border:2px solid rgba(255,255,255,.9);opacity:0;will-change:transform,opacity;pointer-events:none;z-index:5}
-
-  @media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
-  @media (min-width:520px){ html{background:#eef0f3} body{margin-inline:auto; box-shadow:0 0 0 1px var(--line)} }
-</style>
+<link rel="stylesheet" href="assets/shop.css">
 </head>
 <body>
   <div class="demo">نموذج من شغلنا — صفحة موبايل لمحل. الأسماء تجريبية، ومفيش أسعار ولا أوردرات هنا</div>
@@ -83,6 +12,11 @@
     <div class="mark mono">ن</div>
     <div><h1>صفحة محل</h1><p class="tag">نموذج لعرض المنتجات</p></div>
   </div>
+  <nav class="nav">
+    <a href="index.html" class="on">المتجر</a>
+    <a href="about.html">عن النموذج</a>
+    <a href="cart.html" data-cart-count>السلة</a>
+  </nav>
 
   <div class="hero"><img id="heroImg" src="hero.jpg" alt=""></div>
 
@@ -100,12 +34,12 @@
   </div>
 
   <div class="grid" id="grid">
-    <div class="item" data-cat="sand" data-id="sand"><img class="ph" src="p-sand.jpg" alt=""><div class="nm">ساندويتش</div><div class="pr"></div></div>
-    <div class="item" data-cat="sweet" data-id="cookie"><img class="ph" src="p-cookie.jpg" alt=""><div class="nm">كوكيز شوكولاتة</div><div class="pr"></div></div>
-    <div class="item" data-cat="sweet" data-id="cup"><img class="ph" src="p-cup.jpg" alt=""><div class="nm">كب كيك</div><div class="pr"></div></div>
-    <div class="item" data-cat="sweet" data-id="roll"><img class="ph" src="p-roll.jpg" alt=""><div class="nm">لفائف قرفة</div><div class="pr"></div></div>
-    <div class="item" data-cat="drink" data-id="juice"><img class="ph" src="p-juice.jpg" alt=""><div class="nm">عصير برتقال</div><div class="pr"></div></div>
-    <div class="item" data-cat="drink" data-id="tea"><img class="ph" src="p-tea.jpg" alt=""><div class="nm">شاي أخضر</div><div class="pr"></div></div>
+    <a class="item" href="p/sand.html" data-cat="sand" data-id="sand"><img class="ph" src="p-sand.jpg" alt="صورة ساندويتش"><div class="nm">ساندويتش</div><div class="pr"></div></a>
+    <a class="item" href="p/cookie.html" data-cat="sweet" data-id="cookie"><img class="ph" src="p-cookie.jpg" alt="صورة كوكيز شوكولاتة"><div class="nm">كوكيز شوكولاتة</div><div class="pr"></div></a>
+    <a class="item" href="p/cup.html" data-cat="sweet" data-id="cup"><img class="ph" src="p-cup.jpg" alt="صورة كب كيك"><div class="nm">كب كيك</div><div class="pr"></div></a>
+    <a class="item" href="p/roll.html" data-cat="sweet" data-id="roll"><img class="ph" src="p-roll.jpg" alt="صورة لفائف قرفة"><div class="nm">لفائف قرفة</div><div class="pr"></div></a>
+    <a class="item" href="p/juice.html" data-cat="drink" data-id="juice"><img class="ph" src="p-juice.jpg" alt="صورة عصير برتقال"><div class="nm">عصير برتقال</div><div class="pr"></div></a>
+    <a class="item" href="p/tea.html" data-cat="drink" data-id="tea"><img class="ph" src="p-tea.jpg" alt="صورة شاي أخضر"><div class="nm">شاي أخضر</div><div class="pr"></div></a>
   </div>
 
   <div class="pnote">مفيش أسعار على النموذج ده — الصفحة بتوري الشكل والحركة بس، والأسماء تجريبية.</div>
@@ -115,7 +49,8 @@
   <div class="branch"><span class="pin"></span><div><b>المنتجات والصور</b><span>صور بترخيص حر، والأسماء تجريبية.</span></div></div>
   <div class="branch"><span class="pin"></span><div><b>الأوردرات</b><span>مفيش أوردرات بتتم من هنا، دي صفحة تجريبية مش الصفحة الرسمية.</span></div></div>
 
-  <div class="foot">نموذج من شغلنا — صفحة موبايل لمحل، بمحتوى تجريبي. مش صفحة محل حقيقي.</div>
+  <div class="foot">نموذج من شغلنا — صفحة موبايل لمحل، بمحتوى تجريبي. مش صفحة محل حقيقي.<br>
+    <a href="index.html">المتجر</a> · <a href="about.html">عن النموذج</a> · <a href="cart.html">السلة</a></div>
 
   <div class="cart" id="cart"><span class="n" id="cartN">1</span><span class="t" id="cartT">صنف في السلة</span><span class="go" id="orderBtn">خطوة الطلب</span></div>
 
@@ -140,6 +75,7 @@
 
   <div class="touch" id="touch"></div>
 
+<script src="assets/shop.js"></script>
 <script>
 (function(){
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
