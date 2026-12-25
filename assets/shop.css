@@ -97,3 +97,5 @@ a.item:active{transform:scale(.99)}
 .toast.on{opacity:1;transform:translateY(0)}
 .foot a{color:inherit;text-decoration:underline}
 @media (min-width:520px){ .toast{max-width:390px;margin-inline:auto} }
+
+.pnote a,.empty a{color:inherit;text-decoration:underline}
